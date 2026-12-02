@@ -1,0 +1,24 @@
+{% extends "courses/base.html" %}
+{% block title %}Courses · CourseQA{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Course catalog</h1>
+    <p>See available seats and open a course to manage its roster.</p>
+  </div>
+  <div class="cards">
+    {% for course in courses %}
+      <article class="panel course-card">
+        <h2><a href="{% url 'course-detail-page' course.id %}">{{ course.title }}</a></h2>
+        <p>{{ course.description }}</p>
+        <div class="seat-label">
+          <span>{{ course.occupied }} / {{ course.capacity }} occupied</span>
+          <strong>{% if course.free_seats %}{{ course.free_seats }} available{% else %}Full{% endif %}</strong>
+        </div>
+        <progress value="{{ course.occupied }}" max="{{ course.capacity }}" aria-label="Seat occupancy for {{ course.title }}"></progress>
+        <a class="card-link" href="{% url 'course-detail-page' course.id %}" aria-label="View {{ course.title }}">View course <span aria-hidden="true">↗</span></a>
+      </article>
+    {% empty %}
+      <p>No courses available yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

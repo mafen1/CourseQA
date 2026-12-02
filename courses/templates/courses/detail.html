@@ -1,0 +1,53 @@
+{% extends "courses/base.html" %}
+{% block title %}{{ course.title }} · CourseQA{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <a class="back" href="{% url 'catalog' %}">← Course catalog</a>
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description }}</p>
+  </div>
+  {% for message in messages %}
+    <p class="notice {{ message.tags }}" role="status">{{ message }}</p>
+  {% endfor %}
+  <div class="detail-layout">
+    <section class="panel roster">
+      <h2>Course roster</h2>
+      <ul class="rows">
+        {% for enrollment in enrollments %}
+          <li>
+            <span><strong>{{ enrollment.student.name }}</strong><small>{{ enrollment.student.email }}</small></span>
+            <form method="post" action="{% url 'cancel-enrollment' course.id enrollment.id %}">
+              {% csrf_token %}
+              <button class="remove" aria-label="Cancel enrollment for {{ enrollment.student.name }}">Cancel enrollment</button>
+            </form>
+          </li>
+        {% empty %}
+          <li>No students are enrolled yet.</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="panel booking">
+      <h2>Enroll a student</h2>
+      <div class="seat-label">
+        <span>{{ enrollments|length }} / {{ course.capacity }} occupied</span>
+        <strong>{{ free_seats }} available</strong>
+      </div>
+      <progress value="{{ enrollments|length }}" max="{{ course.capacity }}" aria-label="Seat occupancy"></progress>
+      {% if not free_seats %}
+        <p>This course is full.</p>
+      {% elif not students %}
+        <p>There are no students to enroll.</p>
+      {% else %}
+        <form method="post">
+          {% csrf_token %}
+          <label for="student">Student</label>
+          <select id="student" name="student" required>
+            <option value="">Select a student</option>
+            {% for student in students %}<option value="{{ student.id }}">{{ student.name }}</option>{% endfor %}
+          </select>
+          <button class="button">Enroll student</button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

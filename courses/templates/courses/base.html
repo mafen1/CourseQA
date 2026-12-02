@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CourseQA{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'courses/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">C</span> CourseQA</a>
+      <nav aria-label="Main navigation">
+        {% with page=request.resolver_match.url_name %}
+        <a href="{% url 'catalog' %}"{% if page == 'catalog' or page == 'course-detail-page' %} aria-current="true"{% endif %}>Courses</a>
+        <a href="{% url 'students-page' %}"{% if page == 'students-page' %} aria-current="page"{% endif %}>Students</a>
+        {% endwith %}
+        <a href="{% url 'api-root' %}">REST API <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">{% block content %}{% endblock %}</main>
+  <footer class="shell site-footer"><strong>CourseQA</strong><span>Course catalog &amp; enrollment</span></footer>
+</body>
+</html>

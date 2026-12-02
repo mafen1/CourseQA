@@ -1,0 +1,19 @@
+{% extends "courses/base.html" %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Find a course.<br><em>Take a seat.</em></h1>
+      <p>Explore the catalog, see which courses have room, and manage student enrollments in one place.</p>
+      <a class="button button-lime" href="{% url 'catalog' %}">Browse courses <span aria-hidden="true">↗</span></a>
+    </div>
+    <dl class="stats">
+      <div><dt>Courses</dt><dd>{{ course_count }}</dd></div>
+      <div><dt>Students</dt><dd>{{ student_count }}</dd></div>
+      <div><dt>Enrollments</dt><dd>{{ enrollment_count }}</dd></div>
+    </dl>
+  </section>
+  <section class="home-links" aria-label="Explore CourseQA">
+    <a class="panel home-link" href="{% url 'students-page' %}"><strong>Student directory</strong><span aria-hidden="true">↗</span><small>See which courses each student is taking.</small></a>
+    <a class="panel home-link" href="{% url 'api-root' %}"><strong>Browse the REST API</strong><span aria-hidden="true">↗</span><small>Explore course, student, and enrollment endpoints.</small></a>
+  </section>
+{% endblock %}

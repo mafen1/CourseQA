@@ -1,0 +1,25 @@
+{% extends "courses/base.html" %}
+{% block title %}Students · CourseQA{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Student directory</h1>
+    <p>View each student’s enrollments and jump to a course roster.</p>
+  </div>
+  <ul class="cards directory">
+    {% for student in students %}
+      <li class="panel">
+        <h2>{{ student.name }}</h2>
+        <small>{{ student.email }}</small>
+        <ul class="student-courses">
+          {% for enrollment in student.enrollments.all %}
+            <li><a href="{% url 'course-detail-page' enrollment.course_id %}">{{ enrollment.course.title }} <span aria-hidden="true">↗</span></a></li>
+          {% empty %}
+            <li>No active enrollments</li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% empty %}
+      <li>No students available yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

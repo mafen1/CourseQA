@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+  --ink: #172521;
+  --muted: #50605a;
+  --paper: #f5f6ef;
+  --border: #dce1d7;
+  --green: #245c49;
+  --lime: #dfff88;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--green); }
+button, select { font: inherit; }
+:focus-visible { outline: 3px solid #317754; outline-offset: 4px; }
+.shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--border); }
+.header-layout, nav, .brand, .site-footer { display: flex; align-items: center; }
+.header-layout { justify-content: space-between; min-height: 76px; gap: 12px; }
+.brand { gap: 10px; text-decoration: none; font-size: 1.15rem; font-weight: 800; letter-spacing: -.04em; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--lime); }
+nav { flex-wrap: wrap; gap: 8px; }
+nav a { padding: 8px 12px; border-radius: 8px; text-decoration: none; font-size: .9rem; font-weight: 650; }
+nav a:hover, nav a[aria-current] { background: #e7ede2; }
+main { min-height: 62vh; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.03; letter-spacing: -.065em; }
+h2 { font-size: 1.35rem; letter-spacing: -.035em; line-height: 1.2; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 30%);
+  align-items: center;
+  gap: 48px;
+  margin-top: 40px;
+  padding: clamp(32px, 6vw, 72px);
+  border-radius: 26px;
+  background: #172d25;
+  color: #f7fbef;
+}
+.hero h1 { font-size: clamp(2.8rem, 7vw, 6rem); }
+.hero em { color: var(--lime); font-style: normal; }
+.hero p { max-width: 430px; margin: 20px 0 28px; color: #d7e4d8; }
+.stats { margin: 0; padding: 12px 24px; border: 1px solid #547060; border-radius: 16px; }
+.stats div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+.stats div + div { border-top: 1px solid #547060; }
+.stats dt { color: #d7e4d8; }
+.stats dd { margin: 0; font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button:hover { background: #184636; color: white; }
+.button-lime { background: var(--lime); color: var(--ink); }
+.button-lime:hover { background: #ecffbb; color: var(--ink); }
+.home-links, .cards, .detail-layout { display: grid; gap: 18px; }
+.home-links { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
+.panel { padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: #fff; min-width: 0; }
+.home-link { display: grid; grid-template-columns: 1fr auto; gap: 6px; text-decoration: none; }
+.home-link strong { font-size: 1.15rem; }
+.home-link small { grid-column: 1 / -1; }
+small, .page-heading p, .course-card p { color: var(--muted); }
+.page-heading { margin: 48px 0 28px; }
+.page-heading p { max-width: 690px; margin-top: 12px; }
+.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.course-card { display: flex; flex-direction: column; }
+.course-card p { margin: 12px 0 24px; flex: 1; }
+.course-card h2 a { text-decoration: none; }
+.seat-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: .875rem; color: var(--muted); }
+.seat-label strong, .card-link, .back { color: var(--green); }
+progress { display: block; width: 100%; height: 9px; margin-top: 9px; border: 0; border-radius: 20px; appearance: none; background: #e4ede3; }
+progress::-webkit-progress-bar { background: #e4ede3; border-radius: 20px; }
+progress::-webkit-progress-value { background: #46835e; border-radius: 20px; }
+progress::-moz-progress-bar { background: #46835e; border-radius: 20px; }
+.card-link { display: block; margin-top: 22px; font-weight: 700; }
+.back { display: inline-block; margin-bottom: 16px; font-weight: 650; }
+.detail-layout { grid-template-columns: 3fr 2fr; align-items: start; }
+.booking .seat-label, .booking form, .booking p { margin-top: 18px; }
+.booking label { display: block; font-size: .9rem; font-weight: 650; }
+.booking select { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #aeb9ad; border-radius: 8px; background: white; color: var(--ink); }
+.notice { padding: 12px 16px; border-radius: 9px; margin-bottom: 14px; background: #e3f2dd; color: #174b35; }
+.notice.error { background: #fae9e3; color: #842e20; }
+.rows, .directory, .student-courses { margin: 0; padding: 0; list-style: none; }
+.rows { margin-top: 16px; }
+.rows li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--border); }
+.rows small { display: block; }
+.remove { padding: 6px 10px; border: 1px solid #dac7bf; border-radius: 8px; background: white; color: #842e20; cursor: pointer; font-size: .85rem; }
+.remove:hover { background: #fae9e3; }
+.directory small { display: block; margin-top: 7px; }
+.student-courses { display: grid; gap: 6px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .9rem; }
+.panel { overflow-wrap: anywhere; }
+.site-footer { justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 42px; padding: 22px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem; }
+
+@media (max-width: 850px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .shell { width: calc(100% - 32px); }
+  .header-layout { flex-wrap: wrap; padding: 12px 0; }
+  nav a { padding: 8px; }
+  .hero, .home-links, .cards, .detail-layout { grid-template-columns: 1fr; }
+  .hero { gap: 24px; margin-top: 24px; }
+  .booking { grid-row: 1; }
+  .page-heading { margin-top: 32px; }
+}
